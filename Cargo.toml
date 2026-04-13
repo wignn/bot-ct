@@ -1,0 +1,42 @@
+[package]
+name = "kucing-raja"
+version = "0.1.0"
+edition = "2024"
+description = "Production-ready Discord bot powered by Google Gemini AI"
+authors = ["tigfi"]
+
+[dependencies]
+# Discord
+poise = "0.6"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client for Gemini API
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Environment variables
+dotenvy = "0.15"
+
+# Time utilities
+chrono = { version = "0.4", features = ["serde"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

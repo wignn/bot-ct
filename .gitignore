@@ -1,0 +1,11 @@
+# Build artifacts
+/target/
+
+# Environment secrets
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
